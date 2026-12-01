@@ -164,6 +164,11 @@ public class SquireShooterEX {
         return false;
     }
     public void intakeBackwards(){
-        intake.setPower(-0.5);
+        intake.setPower(-1);
+    }
+
+    public void transitionBackwards() {
+        transitionPower=-1;
+
     }
 }

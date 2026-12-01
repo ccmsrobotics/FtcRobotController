@@ -52,7 +52,7 @@ public class TeleOp_FC extends LinearOpMode {
             if (myBot.GPS2.location.getY(DistanceUnit.INCH) < 48) {
                 targetAngle = Math.toDegrees(Math.atan2((myBot.GPS2.location.getY(DistanceUnit.INCH)-56), (myBot.GPS2.location.getX(DistanceUnit.INCH)-(60-(myBot.GPS2.location.getX(DistanceUnit.INCH)-60)/500))));
             } else if (myBot.GPS2.location.getY(DistanceUnit.INCH) > 96) {
-                        targetAngle = Math.toDegrees(Math.atan2((myBot.GPS2.location.getY(DistanceUnit.INCH)-88), (myBot.GPS2.location.getX(DistanceUnit.INCH)-(60-(myBot.GPS2.location.getX(DistanceUnit.INCH)-60)/500))));
+                        targetAngle = Math.toDegrees(Math.atan2((myBot.GPS2.location.getY(DistanceUnit.INCH)-88), (myBot.GPS2.location.getX(DistanceUnit.INCH)-(59-(myBot.GPS2.location.getX(DistanceUnit.INCH)-59)/500))));
             } else {
                 targetAngle = driveAngle;
             }
@@ -91,11 +91,14 @@ public class TeleOp_FC extends LinearOpMode {
             if (gamepad1.right_trigger > 0.3) {
                 myBot.shooter.intakePower = gamepad1.right_trigger;
                 myBot.shooter.intakeOn();
-            } else if (gamepad2.dpad_left) {
+            } else if (gamepad2.dpad_right) {
+                myBot.shooter.intakePower=1;
                 myBot.shooter.intakeBackwards();
+                myBot.shooter.transitionBackwards();
             } else if (myBot.shooter.currentState > 2) {
             } else {
                 myBot.shooter.intakeOff();
+                myBot.shooter.transitionPower=1;
             }
             myBot.shooter.shooterState(gamepad2.a, runtime.milliseconds());
 
@@ -122,6 +125,8 @@ public class TeleOp_FC extends LinearOpMode {
 
             if (gamepad2.dpad_up) {
                 myBot.shooter.enableShooter();
+            }else{
+                myBot.shooter.disableShooter();
             }
             if (gamepad2.right_stick_y>.2||gamepad2.right_stick_y<0.2) {
                 myBot.shooter.intakePower=gamepad2.right_stick_y;
@@ -141,8 +146,7 @@ public class TeleOp_FC extends LinearOpMode {
 
             if (gamepad2.dpad_down)
                 myBot.shooter.disableShooter();
-            if (gamepad2.dpad_left) {
-                myBot.shooter.intakeBackwards();
+
             }
             if (gamepad1.back) {
                 resetDebounce++;
@@ -151,8 +155,9 @@ public class TeleOp_FC extends LinearOpMode {
                     sleep(1250);
                     myBot.GPS2.currentLocation(9,9,0);
                 }
-            } else
+            } else {
                 resetDebounce = 0;
+
         }
 
     }

@@ -42,7 +42,7 @@ public class Autonomous_Second_shoot extends LinearOpMode {
         myBot.goToSpot(29,116,123,0.5);
         sleep(8000);
         myBot.shooter.intakeOn();
-        myBot.shooter.shooterPower=0.67;
+        myBot.shooter.shooterPower=0.66;
         myBot.shooter.enableShooter();
         myBot.goToSpot(29,123,123,1.5);
         myBot.shooter.transitionOn();
