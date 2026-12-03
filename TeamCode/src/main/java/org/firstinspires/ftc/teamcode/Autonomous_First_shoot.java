@@ -41,7 +41,7 @@ public class Autonomous_First_shoot extends LinearOpMode {
         myBot.chassis.drive(0,0,0);
         myBot.goToSpot(30,38,-123,0.5);
         myBot.shooter.intakeOn();
-        myBot.shooter.shooterPower=0.66;
+        myBot.shooter.shooterPower=0.649;
         myBot.shooter.enableShooter();
         myBot.goToSpot(31,20,-123,1.5);
         myBot.goToSpotAim(31,20,58,56,1);
